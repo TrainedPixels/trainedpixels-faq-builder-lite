@@ -5,6 +5,7 @@ import { cn } from '../../shared/lib/utils';
 import { Label } from '../../shared/ui/label';
 import { Button } from '../../shared/ui/button';
 import { RadioGroup, RadioGroupItem } from '../../shared/ui/radio-group';
+import ProFeatureCard from '../../shared/ui/ProFeatureCard';
 
 const IconPicker = ({
 	value,
@@ -250,53 +251,55 @@ const IconPicker = ({
 						)}
 					</div>
 
-					{/* Animation Type - Only shown if open icon is uploaded */}
-					{customIconUrlOpen && (
-						<div className="efp-space-y-2">
-							<Label>{__('Animation Type', 'trainedpixels-faq-builder-pro')}</Label>
-							<div className="efp-grid efp-grid-cols-2 efp-gap-2">
+				{/* Animation Type - Only shown if open icon is uploaded */}
+				{customIconUrlOpen && (
+					<div className="efp-space-y-2">
+						<Label>{__('Animation Type', 'trainedpixels-faq-builder-pro')}</Label>
+						<div className={cn('efp-grid efp-gap-2', isPro ? 'efp-grid-cols-2' : 'efp-grid-cols-1')}>
+							<Button
+								type="button"
+								variant="ghost"
+								onClick={() => onCustomIconAnimationChange('fade')}
+								className={cn(
+									'efp-flex efp-flex-col efp-items-center efp-gap-2 efp-p-3 efp-h-auto efp-border',
+									customIconAnimation === 'fade'
+										? 'efp-bg-primary/10 efp-border-primary efp-text-primary'
+										: 'efp-border-border hover:efp-bg-accent'
+								)}
+							>
+								<span className="efp-text-sm efp-font-medium">{__('Fade', 'trainedpixels-faq-builder-pro')}</span>
+								<span className="efp-text-xs efp-text-muted-foreground efp-text-center">
+									{__('Smooth crossfade', 'trainedpixels-faq-builder-pro')}
+								</span>
+							</Button>
+							{isPro && (
 								<Button
 									type="button"
 									variant="ghost"
-									onClick={() => onCustomIconAnimationChange('fade')}
+									onClick={() => onCustomIconAnimationChange('rotate')}
 									className={cn(
 										'efp-flex efp-flex-col efp-items-center efp-gap-2 efp-p-3 efp-h-auto efp-border',
-										customIconAnimation === 'fade'
+										customIconAnimation === 'rotate'
 											? 'efp-bg-primary/10 efp-border-primary efp-text-primary'
 											: 'efp-border-border hover:efp-bg-accent'
 									)}
 								>
-									<span className="efp-text-sm efp-font-medium">{__('Fade', 'trainedpixels-faq-builder-pro')}</span>
-									<span className="efp-text-xs efp-text-muted-foreground efp-text-center">
-										{__('Smooth crossfade', 'trainedpixels-faq-builder-pro')}
-									</span>
-								</Button>
-								<Button
-									type="button"
-									variant="ghost"
-									onClick={() => !isPro ? null : onCustomIconAnimationChange('rotate')}
-									disabled={!isPro}
-									className={cn(
-										'efp-flex efp-flex-col efp-items-center efp-gap-2 efp-p-3 efp-h-auto efp-border efp-relative',
-										customIconAnimation === 'rotate'
-											? 'efp-bg-primary/10 efp-border-primary efp-text-primary'
-											: 'efp-border-border hover:efp-bg-accent',
-										!isPro && 'efp-opacity-60'
-									)}
-								>
-									{!isPro && (
-										<span className="efp-absolute efp-top-1 efp-right-1 efp-text-[10px] efp-font-bold efp-text-primary efp-bg-primary/10 efp-px-1.5 efp-py-0.5 efp-rounded">
-											PRO
-										</span>
-									)}
 									<span className="efp-text-sm efp-font-medium">{__('Rotate', 'trainedpixels-faq-builder-pro')}</span>
 									<span className="efp-text-xs efp-text-muted-foreground efp-text-center">
 										{__('180° rotation', 'trainedpixels-faq-builder-pro')}
 									</span>
 								</Button>
-							</div>
+							)}
 						</div>
-					)}
+						{!isPro && (
+							<ProFeatureCard
+								compact
+								title={__('Rotate Animation', 'trainedpixels-faq-builder-pro')}
+								description={__('180° icon rotation when FAQ is expanded.', 'trainedpixels-faq-builder-pro')}
+							/>
+						)}
+					</div>
+				)}
 
 					<p className="efp-text-xs efp-text-muted-foreground">
 						{__('SVG recommended for best quality. PNG, JPG, GIF also supported. Icons will automatically swap when FAQ is expanded.', 'trainedpixels-faq-builder-pro')}

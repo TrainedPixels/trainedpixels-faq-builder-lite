@@ -1,20 +1,18 @@
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { ChevronDown, Lock } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../shared/ui/card';
 import { Label } from '../../shared/ui/label';
 import { RadioGroup, RadioGroupItem } from '../../shared/ui/radio-group';
 import { Slider } from '../../shared/ui/slider';
 import { Separator } from '../../shared/ui/separator';
 import { cn } from '../../shared/lib/utils';
+import ProFeatureCard from '../../shared/ui/ProFeatureCard';
 
 const AnimationPicker = ({ settings, onChange, proActive = false }) => {
 	const [advancedExpanded, setAdvancedExpanded] = useState(false);
 	const effectiveType = proActive ? settings.type : 'slide';
 	const handleTypeChange = (value) => {
-		if ( ! proActive && value !== 'slide' ) {
-			return;
-		}
 		onChange('type', value);
 	};
 	const animationTypes = [
@@ -84,67 +82,60 @@ const AnimationPicker = ({ settings, onChange, proActive = false }) => {
 		},
 	];
 
+	const visibleTypes = proActive
+		? animationTypes
+		: animationTypes.filter((t) => t.value === 'slide');
+
 	return (
 		<div className="efp-space-y-6">
 			{/* Animation Type */}
 			<Card>
 				<CardHeader>
-					<CardTitle className="efp-text-lg efp-flex efp-items-center efp-gap-2">
+					<CardTitle className="efp-text-lg">
 						{__('Animation Type', 'trainedpixels-faq-builder-pro')}
-						{!proActive && (
-							<span className="efp-text-[10px] efp-font-bold efp-bg-primary efp-text-primary-foreground efp-px-1.5 efp-py-0.5 efp-rounded efp-uppercase">
-								PRO
-							</span>
-						)}
 					</CardTitle>
 				</CardHeader>
-				<CardContent>
+				<CardContent className="efp-space-y-4">
 					<RadioGroup
 						value={effectiveType}
 						onValueChange={handleTypeChange}
 						className="efp-grid efp-grid-cols-2 efp-gap-4"
 					>
-						{animationTypes.map((type) => {
-							const isLocked = !proActive && type.value !== 'slide';
-							return (
-								<label
-									key={type.value}
+						{visibleTypes.map((type) => (
+							<label
+								key={type.value}
+								className={cn(
+									'efp-relative efp-flex efp-flex-col efp-gap-3 efp-rounded-lg efp-border-2 efp-p-4 efp-transition-all efp-cursor-pointer hover:efp-border-primary/50',
+									effectiveType === type.value
+										? 'efp-border-primary efp-bg-primary/5'
+										: 'efp-border-border efp-bg-background'
+								)}
+							>
+							<RadioGroupItem value={type.value} className="efp-sr-only" />
+							<div className="efp-flex efp-items-start efp-gap-3">
+								<div
 									className={cn(
-										'efp-relative efp-flex efp-flex-col efp-gap-3 efp-rounded-lg efp-border-2 efp-p-4 efp-transition-all',
-										isLocked ? 'efp-opacity-60 efp-cursor-not-allowed' : 'efp-cursor-pointer hover:efp-border-primary/50',
+										'efp-flex efp-h-5 efp-w-5 efp-shrink-0 efp-items-center efp-justify-center efp-rounded-full efp-border-2',
 										effectiveType === type.value
-											? 'efp-border-primary efp-bg-primary/5'
-											: 'efp-border-border efp-bg-background'
+											? 'efp-border-primary'
+											: 'efp-border-muted-foreground'
 									)}
 								>
-								<RadioGroupItem value={type.value} className="efp-sr-only" />
-								<div className="efp-flex efp-items-start efp-gap-3">
-									<div
-										className={cn(
-											'efp-flex efp-h-5 efp-w-5 efp-shrink-0 efp-items-center efp-justify-center efp-rounded-full efp-border-2',
-											effectiveType === type.value
-												? 'efp-border-primary'
-												: 'efp-border-muted-foreground'
-										)}
-									>
-										{effectiveType === type.value && (
-											<div className="efp-h-2.5 efp-w-2.5 efp-rounded-full efp-bg-primary" />
-										)}
-									</div>
-									<div className="efp-flex-1">
-										<div className="efp-font-medium efp-text-foreground">{type.label}</div>
-										<div className="efp-text-sm efp-text-muted-foreground">{type.description}</div>
-									</div>
+									{effectiveType === type.value && (
+										<div className="efp-h-2.5 efp-w-2.5 efp-rounded-full efp-bg-primary" />
+									)}
 								</div>
+								<div className="efp-flex-1">
+									<div className="efp-font-medium efp-text-foreground">{type.label}</div>
+									<div className="efp-text-sm efp-text-muted-foreground">{type.description}</div>
+								</div>
+							</div>
 
 							{/* Animated Demo Preview */}
 							{type.demo !== 'none' && (
 								<div className="efp-relative efp-h-16 efp-rounded efp-bg-gradient-to-br efp-from-muted/20 efp-to-muted/40 efp-p-2 efp-overflow-hidden efp-border efp-border-border/50">
-									{/* Question bar (always visible) */}
 									<div className="efp-h-3 efp-w-full efp-rounded efp-bg-gradient-to-r efp-from-primary/40 efp-to-primary/30 efp-mb-1 efp-shadow-sm" />
-									
-									{/* Answer area (animated) */}
-									<div 
+									<div
 										className={cn(
 											'efp-h-10 efp-w-full efp-rounded efp-bg-gradient-to-r efp-from-primary/20 efp-to-primary/10 efp-shadow-sm',
 											type.demo === 'slide' && 'efp-animate-demo-slide',
@@ -154,7 +145,7 @@ const AnimationPicker = ({ settings, onChange, proActive = false }) => {
 											type.demo === 'scale' && 'efp-animate-demo-scale'
 										)}
 										style={{
-											animation: effectiveType === type.value 
+											animation: effectiveType === type.value
 												? `efp-demo-${type.demo} 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite`
 												: 'none'
 										}}
@@ -169,36 +160,27 @@ const AnimationPicker = ({ settings, onChange, proActive = false }) => {
 								</div>
 							)}
 							</label>
-						)})}
+						))}
 					</RadioGroup>
+
 					{!proActive && (
-						<div className="efp-mt-4 efp-flex efp-items-center efp-justify-center">
-							<div className="efp-flex efp-items-center efp-gap-2 efp-rounded-md efp-border efp-bg-background/95 efp-px-3 efp-py-2 efp-shadow-sm">
-								<Lock className="efp-h-4 efp-w-4 efp-text-primary" />
-								<span className="efp-text-sm efp-font-medium">
-									{__('Unlock with Pro', 'trainedpixels-faq-builder-pro')}
-								</span>
-							</div>
-						</div>
+						<ProFeatureCard
+							title={__('Advanced Animations', 'trainedpixels-faq-builder-pro')}
+							description={__('Fade, Scale, Collapse, and more animation types.', 'trainedpixels-faq-builder-pro')}
+						/>
 					)}
 				</CardContent>
 			</Card>
 
-			{/* Duration & Easing */}
-			{(effectiveType !== 'none' || !proActive) && (
+			{/* Duration & Easing — PRO only */}
+			{proActive && effectiveType !== 'none' && (
 				<Card>
 					<CardHeader>
-						<CardTitle className="efp-text-lg efp-flex efp-items-center efp-gap-2">
+						<CardTitle className="efp-text-lg">
 							{__('Timing & Easing', 'trainedpixels-faq-builder-pro')}
-							{!proActive && (
-								<span className="efp-text-[10px] efp-font-bold efp-bg-primary efp-text-primary-foreground efp-px-1.5 efp-py-0.5 efp-rounded efp-uppercase">
-									PRO
-								</span>
-							)}
 						</CardTitle>
 					</CardHeader>
-					<CardContent className="efp-space-y-6 efp-relative">
-						<div className={cn('efp-space-y-6', !proActive && 'efp-opacity-50 efp-pointer-events-none')}>
+					<CardContent className="efp-space-y-6">
 						{/* Duration */}
 						<div className="efp-space-y-2">
 							<div className="efp-flex efp-items-center efp-justify-between">
@@ -242,12 +224,10 @@ const AnimationPicker = ({ settings, onChange, proActive = false }) => {
 										)}
 									>
 										<RadioGroupItem value={option.value} className="efp-sr-only" />
-										
-										{/* Easing curve visual */}
-										<svg 
-											width="48" 
-											height="32" 
-											viewBox="0 0 100 100" 
+										<svg
+											width="48"
+											height="32"
+											viewBox="0 0 100 100"
 											className="efp-w-12 efp-h-8"
 											preserveAspectRatio="none"
 										>
@@ -259,128 +239,118 @@ const AnimationPicker = ({ settings, onChange, proActive = false }) => {
 												className={settings.easing === option.value ? 'efp-text-primary' : 'efp-text-muted-foreground'}
 											/>
 										</svg>
-										
 										<span className="efp-text-xs efp-font-medium efp-text-center efp-leading-tight">
 											{option.label}
 										</span>
 									</label>
-							))}
-						</RadioGroup>
-					</div>
+								))}
+							</RadioGroup>
+						</div>
 
-					{/* Advanced Settings (collapsible) */}
-					<Separator />
-					<button
-						type="button"
-						onClick={() => setAdvancedExpanded(!advancedExpanded)}
-						className="efp-flex efp-w-full efp-items-center efp-justify-between efp-bg-transparent efp-border-0 efp-cursor-pointer efp-p-0 hover:efp-opacity-80 efp-transition-opacity"
-					>
-						<Label className="efp-text-base efp-font-semibold efp-cursor-pointer">{__('Advanced', 'trainedpixels-faq-builder-pro')}</Label>
-						<ChevronDown
-							className={cn(
-								'efp-h-4 efp-w-4 efp-text-muted-foreground efp-transition-transform efp-duration-200',
-								advancedExpanded && 'efp-rotate-180'
-							)}
-						/>
-					</button>
-
-					{advancedExpanded && <div className="efp-space-y-4">
-						<div className="efp-space-y-2">
-							<div className="efp-flex efp-items-center efp-justify-between">
-								<Label>{__('Close Speed Ratio', 'trainedpixels-faq-builder-pro')}</Label>
-								<span className="efp-text-sm efp-text-muted-foreground">
-									{settings.close_speed_ratio || '0.85'}
-								</span>
-							</div>
-							<p className="efp-text-xs efp-text-muted-foreground">
-								{__('Close animation speed relative to open (lower = faster close)', 'trainedpixels-faq-builder-pro')}
-							</p>
-							<Slider
-								value={[parseFloat(settings.close_speed_ratio || '0.85')]}
-								onValueChange={(value) => onChange('close_speed_ratio', value[0].toFixed(2))}
-								min={0.5}
-								max={1.0}
-								step={0.05}
+						{/* Advanced Settings (collapsible) */}
+						<Separator />
+						<button
+							type="button"
+							onClick={() => setAdvancedExpanded(!advancedExpanded)}
+							className="efp-flex efp-w-full efp-items-center efp-justify-between efp-bg-transparent efp-border-0 efp-cursor-pointer efp-p-0 hover:efp-opacity-80 efp-transition-opacity"
+						>
+							<Label className="efp-text-base efp-font-semibold efp-cursor-pointer">{__('Advanced', 'trainedpixels-faq-builder-pro')}</Label>
+							<ChevronDown
+								className={cn(
+									'efp-h-4 efp-w-4 efp-text-muted-foreground efp-transition-transform efp-duration-200',
+									advancedExpanded && 'efp-rotate-180'
+								)}
 							/>
-						</div>
+						</button>
 
-						<div className="efp-space-y-2">
-							<div className="efp-flex efp-items-center efp-justify-between">
-								<Label>{__('Stagger Delay (ms)', 'trainedpixels-faq-builder-pro')}</Label>
-								<span className="efp-text-sm efp-text-muted-foreground">
-									{settings.stagger_delay || '50'}
-								</span>
-							</div>
-							<p className="efp-text-xs efp-text-muted-foreground">
-								{__('Delay between icon and content animation', 'trainedpixels-faq-builder-pro')}
-							</p>
-							<Slider
-								value={[parseInt(settings.stagger_delay || '50')]}
-								onValueChange={(value) => onChange('stagger_delay', value[0].toString())}
-								min={0}
-								max={200}
-								step={10}
-							/>
-						</div>
-
-						{settings.type === 'collapse' && (
-							<div className="efp-space-y-2">
-								<div className="efp-flex efp-items-center efp-justify-between">
-									<Label>{__('Collapse Bounce Offset (px)', 'trainedpixels-faq-builder-pro')}</Label>
-									<span className="efp-text-sm efp-text-muted-foreground">
-										{settings.collapse_bounce_offset || '4'}
-									</span>
+						{advancedExpanded && (
+							<div className="efp-space-y-4">
+								<div className="efp-space-y-2">
+									<div className="efp-flex efp-items-center efp-justify-between">
+										<Label>{__('Close Speed Ratio', 'trainedpixels-faq-builder-pro')}</Label>
+										<span className="efp-text-sm efp-text-muted-foreground">
+											{settings.close_speed_ratio || '0.85'}
+										</span>
+									</div>
+									<p className="efp-text-xs efp-text-muted-foreground">
+										{__('Close animation speed relative to open (lower = faster close)', 'trainedpixels-faq-builder-pro')}
+									</p>
+									<Slider
+										value={[parseFloat(settings.close_speed_ratio || '0.85')]}
+										onValueChange={(value) => onChange('close_speed_ratio', value[0].toFixed(2))}
+										min={0.5}
+										max={1.0}
+										step={0.05}
+									/>
 								</div>
-								<p className="efp-text-xs efp-text-muted-foreground">
-									{__('Vertical offset for spring animation effect', 'trainedpixels-faq-builder-pro')}
-								</p>
-								<Slider
-									value={[parseInt(settings.collapse_bounce_offset || '4')]}
-									onValueChange={(value) => onChange('collapse_bounce_offset', value[0].toString())}
-									min={0}
-									max={20}
-									step={1}
-								/>
+
+								<div className="efp-space-y-2">
+									<div className="efp-flex efp-items-center efp-justify-between">
+										<Label>{__('Stagger Delay (ms)', 'trainedpixels-faq-builder-pro')}</Label>
+										<span className="efp-text-sm efp-text-muted-foreground">
+											{settings.stagger_delay || '50'}
+										</span>
+									</div>
+									<p className="efp-text-xs efp-text-muted-foreground">
+										{__('Delay between icon and content animation', 'trainedpixels-faq-builder-pro')}
+									</p>
+									<Slider
+										value={[parseInt(settings.stagger_delay || '50')]}
+										onValueChange={(value) => onChange('stagger_delay', value[0].toString())}
+										min={0}
+										max={200}
+										step={10}
+									/>
+								</div>
+
+								{settings.type === 'collapse' && (
+									<div className="efp-space-y-2">
+										<div className="efp-flex efp-items-center efp-justify-between">
+											<Label>{__('Collapse Bounce Offset (px)', 'trainedpixels-faq-builder-pro')}</Label>
+											<span className="efp-text-sm efp-text-muted-foreground">
+												{settings.collapse_bounce_offset || '4'}
+											</span>
+										</div>
+										<p className="efp-text-xs efp-text-muted-foreground">
+											{__('Vertical offset for spring animation effect', 'trainedpixels-faq-builder-pro')}
+										</p>
+										<Slider
+											value={[parseInt(settings.collapse_bounce_offset || '4')]}
+											onValueChange={(value) => onChange('collapse_bounce_offset', value[0].toString())}
+											min={0}
+											max={20}
+											step={1}
+										/>
+									</div>
+								)}
+
+								{settings.type === 'scale' && (
+									<div className="efp-space-y-2">
+										<div className="efp-flex efp-items-center efp-justify-between">
+											<Label>{__('Scale Start Value', 'trainedpixels-faq-builder-pro')}</Label>
+											<span className="efp-text-sm efp-text-muted-foreground">
+												{settings.scale_start_value || '0.95'}
+											</span>
+										</div>
+										<p className="efp-text-xs efp-text-muted-foreground">
+											{__('Starting scale value (lower = more dramatic zoom)', 'trainedpixels-faq-builder-pro')}
+										</p>
+										<Slider
+											value={[parseFloat(settings.scale_start_value || '0.95')]}
+											onValueChange={(value) => onChange('scale_start_value', value[0].toFixed(2))}
+											min={0.5}
+											max={1.0}
+											step={0.05}
+										/>
+									</div>
+								)}
 							</div>
 						)}
-
-						{settings.type === 'scale' && (
-							<div className="efp-space-y-2">
-								<div className="efp-flex efp-items-center efp-justify-between">
-									<Label>{__('Scale Start Value', 'trainedpixels-faq-builder-pro')}</Label>
-									<span className="efp-text-sm efp-text-muted-foreground">
-										{settings.scale_start_value || '0.95'}
-									</span>
-								</div>
-								<p className="efp-text-xs efp-text-muted-foreground">
-									{__('Starting scale value (lower = more dramatic zoom)', 'trainedpixels-faq-builder-pro')}
-								</p>
-								<Slider
-									value={[parseFloat(settings.scale_start_value || '0.95')]}
-									onValueChange={(value) => onChange('scale_start_value', value[0].toFixed(2))}
-									min={0.5}
-									max={1.0}
-									step={0.05}
-								/>
-							</div>
-						)}
-					</div>}
-						</div>
-						{!proActive && (
-							<div className="efp-absolute efp-inset-0 efp-flex efp-items-center efp-justify-center efp-pointer-events-none">
-								<div className="efp-flex efp-items-center efp-gap-2 efp-rounded-md efp-border efp-bg-background/95 efp-px-3 efp-py-2 efp-shadow-sm">
-									<Lock className="efp-h-4 efp-w-4 efp-text-primary" />
-									<span className="efp-text-sm efp-font-medium">
-										{__('Unlock with Pro', 'trainedpixels-faq-builder-pro')}
-									</span>
-								</div>
-							</div>
-						)}
-				</CardContent>
-			</Card>
-		)}
-	</div>
-);
+					</CardContent>
+				</Card>
+			)}
+		</div>
+	);
 };
 
 export default AnimationPicker;

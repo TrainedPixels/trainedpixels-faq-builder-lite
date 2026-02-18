@@ -18,6 +18,7 @@ import Preview from './components/Preview';
 import WooCommerceSettings from './components/WooCommerceSettings';
 import BoxModelControl from './components/BoxModelControl';
 import ComingSoonProPanel from './components/ComingSoonProPanel';
+import ProFeatureCard from '../shared/ui/ProFeatureCard';
 
 const App = () => {
 	const [settings, setSettings] = useState(null);
@@ -249,15 +250,9 @@ const App = () => {
 													</div>
 												</div>
 
+												{proActive ? (
 												<div className="efp-space-y-2">
-													<div className="efp-flex efp-items-center efp-gap-2">
-														<Label>{__('Question-Answer Gap', 'trainedpixels-faq-builder-pro')}</Label>
-														{!proActive && (
-															<span className="efp-text-[10px] efp-font-bold efp-bg-primary efp-text-primary-foreground efp-px-1.5 efp-py-0.5 efp-rounded efp-uppercase">
-																PRO
-															</span>
-														)}
-													</div>
+													<Label>{__('Question-Answer Gap', 'trainedpixels-faq-builder-pro')}</Label>
 													<div className="efp-relative">
 														<Input
 															type="number"
@@ -266,20 +261,19 @@ const App = () => {
 															min={0}
 															max={100}
 															className="efp-pr-10"
-															disabled={!proActive}
 														/>
 														<span className="efp-absolute efp-right-3 efp-top-1/2 efp--translate-y-1/2 efp-text-xs efp-text-muted-foreground efp-pointer-events-none">
 															px
 														</span>
-														{!proActive && (
-															<div className="efp-absolute efp-inset-0 efp-rounded-md efp-bg-background/60 efp-flex efp-items-center efp-justify-center efp-pointer-events-none">
-																<span className="efp-text-xs efp-font-medium efp-text-muted-foreground">
-																	{__('Unlock with Pro', 'trainedpixels-faq-builder-pro')}
-																</span>
-															</div>
-														)}
 													</div>
 												</div>
+											) : (
+												<ProFeatureCard
+													compact
+													title={__('Question-Answer Gap', 'trainedpixels-faq-builder-pro')}
+													description={__('Fine-tune spacing between each question and its answer.', 'trainedpixels-faq-builder-pro')}
+												/>
+											)}
 											</div>
 
 											<Separator />
