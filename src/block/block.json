@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "trained-faq-builder/faq-list",
+	"version": "1.0.0",
+	"title": "Trained FAQ Builder",
+	"category": "widgets",
+	"icon": "editor-help",
+	"description": "Display FAQ items with accordion or toggle functionality.",
+	"keywords": ["faq", "accordion", "question", "answer", "help"],
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"attributes": {
+		"categories": {
+			"type": "array",
+			"default": []
+		},
+		"mode": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "number",
+			"default": -1
+		},
+		"orderby": {
+			"type": "string",
+			"default": "menu_order"
+		},
+		"order": {
+			"type": "string",
+			"default": "ASC"
+		},
+		"schema": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"textdomain": "trained-faq-builder-pro"
+}

@@ -1,0 +1,9 @@
+/**
+ * Frontend styles for Trained FAQ Builder block
+ * These styles appear on both the frontend and in the editor
+ */
+
+.wp-block-trained-faq-builder-faq-list {
+	/* Block-specific styles */
+	/* Main FAQ styles are in public/css/trained-faq-public.css */
+}

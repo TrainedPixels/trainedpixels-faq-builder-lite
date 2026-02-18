@@ -1,0 +1,236 @@
+/**
+ * Trained FAQ Builder - Shared UI Styles
+ * Tailwind + Shadcn theme - imported by both Settings and Manager
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Shadcn Theme Variables - scoped to .efp-app-root for reuse across pages */
+.efp-app-root {
+	/* Light theme colors */
+	--efp-background: 0 0% 100%;
+	--efp-foreground: 245 27% 7%;
+	--efp-card: 0 0% 100%;
+	--efp-card-foreground: 222.2 84% 4.9%;
+	--efp-popover: 0 0% 100%;
+	--efp-popover-foreground: 222.2 84% 4.9%;
+	--efp-primary: 2 83% 59%;
+	--efp-primary-foreground: 0 0% 100%;
+	--efp-secondary: 0 0% 97%;
+	--efp-secondary-foreground: 245 27% 7%;
+	--efp-muted: 0 0% 97%;
+	--efp-muted-foreground: 215.4 16.3% 46.9%;
+	--efp-accent: 184 48% 63%;
+	--efp-accent-foreground: 0 0% 100%;
+	--efp-destructive: 2 83% 59%;
+	--efp-destructive-foreground: 0 0% 100%;
+	--efp-border: 214.3 31.8% 91.4%;
+	--efp-input: 214.3 31.8% 91.4%;
+	--efp-ring: 2 83% 59%;
+	--efp-radius: 0.5rem;
+}
+
+/* Also apply theme vars to Radix portals (they render on document.body) */
+[data-radix-popper-content-wrapper] {
+	--efp-background: 0 0% 100%;
+	--efp-foreground: 245 27% 7%;
+	--efp-popover: 0 0% 100%;
+	--efp-popover-foreground: 222.2 84% 4.9%;
+	--efp-primary: 2 83% 59%;
+	--efp-primary-foreground: 0 0% 100%;
+	--efp-secondary: 0 0% 97%;
+	--efp-secondary-foreground: 245 27% 7%;
+	--efp-muted: 0 0% 97%;
+	--efp-muted-foreground: 215.4 16.3% 46.9%;
+	--efp-accent: 184 48% 63%;
+	--efp-accent-foreground: 0 0% 100%;
+	--efp-destructive: 2 83% 59%;
+	--efp-destructive-foreground: 0 0% 100%;
+	--efp-border: 214.3 31.8% 91.4%;
+	--efp-input: 214.3 31.8% 91.4%;
+	--efp-ring: 2 83% 59%;
+	--efp-radius: 0.5rem;
+}
+
+/* Base layer adjustments */
+@layer base {
+	.efp-app-root {
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		font-feature-settings: "rlig" 1, "calt" 1;
+	}
+	
+	.efp-app-root * {
+		border-color: hsl(var(--efp-border));
+	}
+}
+
+/* Animation Demo Keyframes - Professional & Distinct */
+@keyframes efp-demo-slide {
+	0%, 30% { 
+		max-height: 0; 
+		opacity: 1;
+	}
+	70%, 100% { 
+		max-height: 40px; 
+		opacity: 1;
+	}
+}
+
+@keyframes efp-demo-fade {
+	0%, 30% { 
+		max-height: 0; 
+		opacity: 0; 
+	}
+	45% { 
+		max-height: 20px; 
+		opacity: 0.3; 
+	}
+	70%, 100% { 
+		max-height: 40px; 
+		opacity: 1; 
+	}
+}
+
+@keyframes efp-demo-slide-fade {
+	0%, 30% { 
+		max-height: 0; 
+		opacity: 0; 
+	}
+	50% { 
+		max-height: 25px; 
+		opacity: 0.5; 
+	}
+	70%, 100% { 
+		max-height: 40px; 
+		opacity: 1; 
+	}
+}
+
+@keyframes efp-demo-collapse {
+	0%, 30% { 
+		max-height: 0; 
+	}
+	50% { 
+		max-height: 48px; 
+	}
+	62% { 
+		max-height: 36px; 
+	}
+	74% { 
+		max-height: 42px; 
+	}
+	86% { 
+		max-height: 39px; 
+	}
+	95%, 100% { 
+		max-height: 40px; 
+	}
+}
+
+@keyframes efp-demo-scale {
+	0%, 30% { 
+		max-height: 0; 
+		transform: scaleY(0.7); 
+		opacity: 0.7;
+	}
+	70%, 100% { 
+		max-height: 40px; 
+		transform: scaleY(1); 
+		opacity: 1;
+	}
+}
+
+.efp-animate-demo-slide,
+.efp-animate-demo-fade,
+.efp-animate-demo-slide-fade,
+.efp-animate-demo-collapse,
+.efp-animate-demo-scale {
+	transform-origin: top;
+	overflow: hidden;
+	will-change: max-height, opacity, transform;
+}
+
+/* WordPress Admin CSS Reset - neutralize aggressive WP styles inside our app.
+   Specificity: (0,1,1) using :where() for zero-specificity exclusions.
+   This keeps specificity LOW so Tailwind utilities (0,2,0) always win.
+   :where() has zero specificity, so :not(:where(...)) doesn't inflate specificity. */
+.efp-app-root input[type="text"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root input[type="number"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root input[type="email"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root input[type="url"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root input[type="search"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root input[type="password"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root input[type="color"]:not(:where(.efp-preview-wrapper *)),
+.efp-app-root select:not(:where(.efp-preview-wrapper *)),
+.efp-app-root textarea:not(:where(.efp-preview-wrapper *)) {
+	box-shadow: none;
+	margin: 0;
+	height: auto;
+	min-height: 0;
+	line-height: inherit;
+	font-size: inherit;
+	color: inherit;
+}
+
+.efp-app-root input:not(:where(.efp-preview-wrapper *)):focus,
+.efp-app-root select:not(:where(.efp-preview-wrapper *)):focus,
+.efp-app-root textarea:not(:where(.efp-preview-wrapper *)):focus,
+.efp-app-root button:not(:where(.efp-preview-wrapper *, [data-radix-select-trigger], [data-radix-popover-trigger])):focus {
+	box-shadow: none;
+	outline: none;
+	border-color: inherit;
+}
+
+.efp-app-root label:not(:where(.efp-preview-wrapper *)) {
+	display: inline;
+	font-weight: inherit;
+	margin: 0;
+}
+
+.efp-app-root button:not(:where(.efp-preview-wrapper *, [data-radix-select-trigger], [data-radix-popover-trigger])) {
+	background: none;
+	border-width: 0;
+	border-color: transparent;
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+	color: inherit;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.efp-app-root a:not(:where(.efp-preview-wrapper *)) {
+	text-decoration: none;
+	color: inherit;
+}
+
+.efp-app-root h1:not(:where(.efp-preview-wrapper *)),
+.efp-app-root h2:not(:where(.efp-preview-wrapper *)),
+.efp-app-root h3:not(:where(.efp-preview-wrapper *)),
+.efp-app-root h4:not(:where(.efp-preview-wrapper *)) {
+	margin: 0;
+	padding: 0;
+}
+
+/* Fix Lucide icon sizing in WP admin */
+.efp-app-root svg {
+	flex-shrink: 0;
+}
+
+/* Fix checkbox distortion from WP admin styles */
+.efp-app-root button[role="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	min-height: 0;
+	min-width: 0;
+	outline: none;
+	box-shadow: none;
+	line-height: 1;
+}
+
+.efp-app-root button[role="checkbox"]:focus {
+	outline: none;
+	box-shadow: none;
+}
